@@ -1,0 +1,14 @@
+# Lake build artifacts and dependencies
+/.lake/
+/build/
+lake-manifest.json
+
+# Lean / editor / OS temporary files
+*.olean
+*.ilean
+*.trace
+*.log
+.DS_Store
+Thumbs.db
+__pycache__/
+*.pyc
