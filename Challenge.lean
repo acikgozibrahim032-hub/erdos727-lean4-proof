@@ -1,5 +1,8 @@
 module
 
+public import Mathlib.Algebra.BigOperators.Group.Finset.Basic
+public import Mathlib.Algebra.BigOperators.Ring.Finset
+public import Mathlib.Algebra.Order.BigOperators.Group.Finset
 public import Mathlib.Data.Nat.Factorial.Basic
 public import Mathlib.Data.Set.Finite.Basic
 
@@ -18,7 +21,7 @@ open scoped Nat
 
 namespace Erdos727
 
-/-- Erdős–Graham–Ruzsa–Straus (1975): for all `k ≥ 2`, `(n + k)! * (n + 1)! ∣ (2 * n)!` for infinitely many `n`. -/
+/-- Erdős–Graham–Ruzsa–Straus, 1975): for all `k ≥ 2`, `(n + k)! * (n + 1)! ∣ (2 * n)!` for infinitely many `n`. -/
 theorem erdos_727.variants.k_1_2 (k : ℕ) (hk : 2 ≤ k) :
     Set.Infinite {n : ℕ | (Nat.factorial (n + k)) * (Nat.factorial (n + 1)) ∣ Nat.factorial (2 * n)} := by
   sorry
