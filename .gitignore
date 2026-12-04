@@ -1,7 +1,6 @@
 # Lake build artifacts and dependencies
 /.lake/
 /build/
-lake-manifest.json
 
 # Lean / editor / OS temporary files
 *.olean

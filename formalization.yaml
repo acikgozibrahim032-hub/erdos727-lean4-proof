@@ -1,0 +1,69 @@
+version: "v0.4"
+
+project:
+  name: "erdos727-lean4-proof"
+  description: >-
+    Machine-checked Lean 4 formalization of two solved variants of Erdős Problem #727:
+    Balakram (1929) on (n+1)!^2 | (2n)! (Erdos727.erdos_727.variants.k_1) and
+    Erdős-Graham-Ruzsa-Straus (1975) on (n+k)!(n+1)! | (2n)! for k >= 2
+    (Erdos727.erdos_727.variants.k_1_2), matching Google DeepMind's Formal Conjectures.
+  authors: ["İbrahim Açıkgöz"]
+  responsible_maintainers: ["İbrahim Açıkgöz"]
+  license: "MIT"
+
+sources:
+  - title: "On the divisibility of (2n)! by (n+1)!^2"
+    authors: ["Balakram"]
+    id: "J. Indian Math. Soc. 18 (1929)"
+    type: "article"
+    relationship: "formalizes"
+    author_endorsement: "n/a"
+  - title: "On the prime factors of C(2n, n)"
+    authors: ["Paul Erdős", "Ronald L. Graham", "Imre Z. Ruzsa", "Ernst G. Straus"]
+    id: "Math. Comp. 29 (1975), 83-92"
+    type: "article"
+    relationship: "formalizes"
+    author_endorsement: "n/a"
+  - title: "Erdős Problem #727"
+    id: "https://www.erdosproblems.com/727"
+    type: "web post"
+    relationship: "background"
+    author_endorsement: "n/a"
+
+related_formalizations:
+  - title: "Formal Conjectures: Erdős Problem #727"
+    id: "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/727.lean"
+    relationship: "other"
+    note: "Proves Erdos727.erdos_727.variants.k_1 and Erdos727.erdos_727.variants.k_1_2."
+
+classification:
+  arxiv: ["math.NT"]
+  msc2020: ["11B65", "11A51", "11N05"]
+
+status:
+  scope: "Unconditional proofs of k_1 and k_1_2 using only standard Lean axioms."
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+  main_results:
+    - declaration: "Erdos727.erdos_727.variants.k_1"
+      file: "Erdos727.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "Erdos727.erdos_727.variants.k_1_2"
+      file: "Erdos727.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["gemini"]
+      framework: "AI-assisted formalization with human direction and Lean 4 CI verification"
+  notes: "All proofs are kernel-checked in Lean 4 with zero sorries and only standard axioms."
+
+review:
+  status: "self-assessed"
+  notes: "Verified via GitHub Actions Lean 4 build and Palomar Comparator/NanoDa preflight."

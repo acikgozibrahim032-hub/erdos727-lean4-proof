@@ -19,7 +19,7 @@ jobs:
           python3 - <<'PY'
           import pathlib, re, sys
 
-          files = sorted(pathlib.Path(".").glob("*.lean"))
+          files = [f for f in sorted(pathlib.Path(".").glob("*.lean")) if f.name != "Challenge.lean"]
           assert files, "No Lean files found in repository root"
 
           forbidden = [
@@ -67,3 +67,8 @@ jobs:
         shell: bash
         run: |
           lake build
+
+      - name: Print axioms
+        shell: bash
+        run: |
+          printf 'import Erdos727\n#print axioms Erdos727.erdos_727.variants.k_1\n#print axioms Erdos727.erdos_727.variants.k_1_2\n' | lake env lean --stdin
